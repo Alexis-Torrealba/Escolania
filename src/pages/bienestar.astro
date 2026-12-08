@@ -12,7 +12,10 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
 import CallToAction from '../components/CallToAction.astro';
-import { wellbeing, wellbeingServices } from '../data/school-life';
+import VideoReels from '../components/VideoReels.astro';
+import { siInstagram } from 'simple-icons';
+import { wellbeing, wellbeingServices, wellbeingVideos } from '../data/school-life';
+import { links } from '../data/site';
 
 const icons = {
   medical: Stethoscope,
@@ -72,6 +75,28 @@ const icons = {
       }
     </ul>
   </section>
+
+  <!-- Videos de Instagram -->
+  {
+    wellbeingVideos.length > 0 && (
+      <section class="bg-sky-50/70">
+        <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow="En video" title="Bienestar en " highlight="acción">
+              Campañas, charlas y actividades que compartimos en nuestro Instagram.
+            </SectionHeading>
+            <Button href={links.instagram} external variant="outline" class="reveal">
+              <svg viewBox="0 0 24 24" class="size-4 fill-current" aria-hidden="true">
+                <path d={siInstagram.path} />
+              </svg>
+              Ver más en Instagram
+            </Button>
+          </div>
+          <VideoReels videos={wellbeingVideos} label="Videos de Bienestar estudiantil" class="mt-8" />
+        </div>
+      </section>
+    )
+  }
 
   <!-- Deberes y funciones -->
   <section class="mb-20 bg-navy-900 lg:mb-28">

@@ -1,0 +1,178 @@
+---
+// Fila deslizable de videos verticales propios (servidos desde public/), con flechas como InstagramReels.
+// Los videos se sirven desde el sitio, no desde Instagram: el primer cuadro aparece apenas carga la página
+// (preload="metadata") y el resto se descarga solo cuando la persona pulsa reproducir.
+// Al reproducir uno, los demás se pausan.
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+
+interface Props {
+  /** Rutas de los videos en public/ (p. ej. '/videos/bienestar/bienestar-1.mp4') */
+  videos: string[];
+  /** Nombre de la fila para lectores de pantalla y flechas */
+  label: string;
+  class?: string;
+}
+
+const { videos, label, class: className } = Astro.props;
+---
+
+<div class:list={[className]} data-video-reels>
+  {/* Las flechas solo aparecen si la fila no cabe completa (ver script) */}
+  <div class="hidden justify-end gap-2" data-reels-controls>
+    <button type="button" class="reels-arrow" data-dir="-1" aria-label={`Ver videos anteriores de ${label}`}>
+      <ChevronLeft size={22} aria-hidden="true" />
+    </button>
+    <button type="button" class="reels-arrow" data-dir="1" aria-label={`Ver videos siguientes de ${label}`}>
+      <ChevronRight size={22} aria-hidden="true" />
+    </button>
+  </div>
+
+  <ul class="reels-track reveal mt-4" role="list" tabindex="0" aria-label={label} data-reels-track>
+    {
+      videos.map((src, i) => (
+        <li class="reels-card">
+          {/* #t=0.1 hace que se vea el primer cuadro como portada sin descargar el video completo */}
+          <video
+            class="reels-video"
+            src={`${src}#t=0.1`}
+            controls
+            playsinline
+            preload="metadata"
+            aria-label={`${label}: video ${i + 1} de ${videos.length}`}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  let resizer: ResizeObserver | undefined;
+
+  document.addEventListener('astro:page-load', () => {
+    resizer?.disconnect();
+
+    const rows = document.querySelectorAll<HTMLElement>('[data-video-reels]');
+    if (rows.length === 0) return;
+
+    resizer = new ResizeObserver((entries) => entries.forEach((e) => e.target.dispatchEvent(new Event('scroll'))));
+
+    rows.forEach((row) => {
+      const track = row.querySelector<HTMLElement>('[data-reels-track]')!;
+      const controls = row.querySelector<HTMLElement>('[data-reels-controls]')!;
+      const [prev, next] = controls.querySelectorAll('button');
+      const videos = [...track.querySelectorAll('video')];
+
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        controls.style.display = max > 4 ? 'flex' : 'none';
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft >= max - 4;
+      };
+
+      [prev, next].forEach((button) =>
+        button.addEventListener('click', () => {
+          const card = track.querySelector('li');
+          if (!card) return;
+          // Avanza los videos que se ven completos (1 en teléfono, 3 en tablet; en escritorio caben todos)
+          const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+          const count = Math.max(1, Math.floor((track.clientWidth + 24) / step));
+          track.scrollBy({
+            left: Number(button.dataset.dir) * step * count,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          });
+        }),
+      );
+
+      // Un solo video sonando a la vez
+      videos.forEach((video) =>
+        video.addEventListener('play', () => videos.forEach((other) => other !== video && other.pause())),
+      );
+
+      track.addEventListener('scroll', update, { passive: true });
+      resizer!.observe(track);
+      update();
+    });
+  });
+
+  // Al salir de la página (navegación con ClientRouter) no deben seguir sonando
+  document.addEventListener('astro:before-swap', () =>
+    document.querySelectorAll<HTMLVideoElement>('[data-video-reels] video').forEach((v) => v.pause()),
+  );
+</script>
+
+<style>
+  .reels-track {
+    --gap: 0.75rem;
+    --visible: 1.7; /* en teléfono asoma el siguiente video: invita a deslizar */
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.25rem 1.25rem;
+    scroll-padding-inline: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-navy-300) var(--color-navy-100);
+  }
+  .reels-track:focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 4px;
+    border-radius: 1.5rem;
+  }
+  .reels-card {
+    flex: 0 0 calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));
+    min-width: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--color-navy-950);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    outline: 1px solid var(--color-navy-100);
+  }
+  .reels-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: var(--color-navy-950);
+  }
+  @media (min-width: 40rem) {
+    .reels-track {
+      --gap: 1rem;
+      --visible: 3.3;
+    }
+  }
+  /* En escritorio caben los cinco a la vez */
+  @media (min-width: 64rem) {
+    .reels-track {
+      --gap: 1.25rem;
+      --visible: 5;
+    }
+  }
+
+  .reels-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-navy-200);
+    border-radius: 999px;
+    background: white;
+    color: var(--color-navy-900);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .reels-arrow:not(:disabled):hover {
+    background: var(--color-navy-900);
+    color: var(--color-gold-400);
+  }
+  .reels-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+</style>

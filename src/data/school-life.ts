@@ -22,6 +22,10 @@ export const wellbeing = {
   ],
 };
 
+// Videos de Bienestar (los mismos reels del Instagram de la institución, dic. 2026), servidos desde
+// public/videos/bienestar/ para que carguen con la página. Para agregar uno, se copia el .mp4 ahí y se suma aquí.
+export const wellbeingVideos: string[] = [1, 2, 3, 4, 5].map((n) => `/videos/bienestar/bienestar-${n}.mp4`);
+
 // TODO(contenido): los servicios salen del volante de 2020 y solo el médico tenía texto propio.
 // Confirmar cuáles siguen activos y revisar las descripciones (borradores).
 export const wellbeingServices: { icon: WellbeingIcon; title: string; text: string; email?: string }[] = [
