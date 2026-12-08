@@ -35,7 +35,7 @@ Colegio católico de formación integral sobre **cuatro columnas**: moral y reli
 
 - Sitio estático en Astro con Tailwind CSS 4, en español, sin backend ni formularios propios.
 - Móvil primero y páginas livianas: imágenes optimizadas, CSS incrustado y fuentes servidas desde el propio dominio.
-- Los conjuntos largos no se vuelven listados infinitos. Personal usa una fila con scroll horizontal por categoría.
+- Los conjuntos largos no se vuelven listados infinitos. Personal usa una fila con scroll horizontal por categoría, y los videos de Bienestar siguen el mismo patrón.
 - Se conservan las redirecciones de las direcciones del WordPress anterior (`astro.config.mjs`).
 - Las extracátedras vigentes son solo Ajedrez y Danza.
 - Vocabulario propio: «escolanos», «Familia Escolana», «extracátedras», «representantes» y «cupo».
@@ -46,6 +46,8 @@ Decisiones abiertas, que no deben resolverse por suposición:
 - Hosting y formulario de contacto.
 - Si Cashea aplica a inscripción, mensualidad o ambas, y cada cuánto se paga la inscripción.
 - Categorías y nombres de Personal marcados como TODO en `src/data/about.ts`.
+- Apellido de Edwin, de Servicios Generales: «Ramos» en la ficha y la foto, «Ramón» en una indicación del 2026-12-07.
+- Tarjeta «Extracátedras» de `/horarios`: ¿muestra las horas ya confirmadas o espera un PDF o imagen?
 
 ## Brand Commitments
 
@@ -60,17 +62,17 @@ La identidad actual es obligatoria. Se refina, no se reemplaza:
 ## Evidence on Hand
 
 - Historia, ideario, patronos y equipo directivo: `src/data/about.ts`.
-- Personal con fotos reales: `src/data/about.ts` y `src/assets/personal/`.
+- Personal con fotos reales: `src/data/about.ts` y `src/assets/personal/`. Desde el 2026-12-07, «Personal administrativo» (de Neulys Guilarte a Damaris Salazar) y «Servicios Generales» (portería, cocina y servicios generales) son grupos separados.
 - Niveles y columnas: `src/data/education.ts`. Las frases y descripciones de los niveles son borradores por validar.
-- Extracátedras: `src/data/activities.ts` y video real de Ajedrez en `public/videos/ajedrez.mp4`. El texto de Ajedrez es un borrador.
-- Bienestar e infraestructura: `src/data/school-life.ts`, con descripciones por validar.
+- Extracátedras: `src/data/activities.ts` y video real de Ajedrez en `public/videos/ajedrez.mp4`. El texto de Ajedrez es un borrador. Horario confirmado el 2026-12-07 e igual para Ajedrez y Danza: lunes, martes y miércoles; turno mañana de 11:10 a. m. a 12:20 p. m. y turno tarde de 12:40 p. m. a 1:50 p. m. (el «p. m.» de la tarde es una deducción). Se muestra en `/actividades` y en la página de cada una con `src/components/ActivitySchedule.astro`.
+- Bienestar e infraestructura: `src/data/school-life.ts`, con descripciones por validar. Bienestar tiene 5 videos reales (los mismos reels del Instagram institucional) en la sección «Bienestar en acción», servidos desde `public/videos/bienestar/` (`wellbeingVideos`, comprimidos a 540×960) con `src/components/VideoReels.astro`, y un botón al Instagram para ver más.
 - Contacto, montos y cifras (+380 estudiantes, 28 docentes): `src/data/site.ts`.
 - Documentos oficiales: `public/documentos/`.
 
 No existen todavía, y **no deben inventarse ni simularse**:
 
 - Testimonios, premios, rankings o resultados académicos.
-- Horarios vigentes.
+- Horarios de clases vigentes (el de extracátedras sí está confirmado).
 - Fotos actuales de las instalaciones.
 - Cuentas bancarias vigentes.
 - Enlace exacto de la ficha de Google Maps.

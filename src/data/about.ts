@@ -396,13 +396,20 @@ export const staffGroups: { slug: string; title: string; description: string; me
   {
     slug: 'administrativo',
     title: 'Personal administrativo',
-    description: 'Administración, bienestar estudiantil y servicios',
+    description: 'Subdirección, gestión, administración y secretaría',
     members: [
       { name: 'Neulys Guilarte', role: 'Subdirectora Académica', photo: staffPhoto('neulys-guilarte') },
       { name: 'Dra. Rafalmy', role: 'Departamento de Gestión Legal y Humana', photo: staffPhoto('rafalmy') },
       { name: 'Yuletkia Peña', role: 'Departamento de Administración y Cobranza', photo: staffPhoto('yuletkia-pena') },
       { name: 'Darlenys Pérez', role: 'Secretaria de Dirección', photo: staffPhoto('darlenys-perez') },
       { name: 'Damaris Salazar', role: 'Secretaria Académica de Primaria', photo: staffPhoto('damaris-salazar') },
+    ],
+  },
+  {
+    slug: 'servicios-generales',
+    title: 'Servicios Generales',
+    description: 'Portería, cocina y cuidado de las instalaciones',
+    members: [
       { name: 'Jean Ortega', role: 'Portero', photo: staffPhoto('jean-ortega') },
       { name: 'Carmen Laya', role: 'Cocinera', photo: staffPhoto('carmen-laya') },
       { name: 'Edwin Ramos', role: 'Cocinero', photo: staffPhoto('edwin-ramos') },

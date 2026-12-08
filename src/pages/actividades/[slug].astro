@@ -8,6 +8,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
 import ActivityMedia from '../../components/ActivityMedia.astro';
+import ActivitySchedule from '../../components/ActivitySchedule.astro';
 import { activities, type Activity } from '../../data/activities';
 
 export const getStaticPaths = (() =>
@@ -78,6 +79,14 @@ const ages = activity.minAge !== undefined ? ` para escolanos desde ${activity.m
               <Sparkles size={22} class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true" />
               {activity.note}
             </p>
+          )
+        }
+        {
+          activity.schedule && (
+            <>
+              <h3 class="mt-10 text-xl">Horario</h3>
+              <ActivitySchedule schedule={activity.schedule} class="mt-4" />
+            </>
           )
         }
       </div>

@@ -10,6 +10,12 @@ export interface ActivityGroup {
   teachers: string[];
 }
 
+/** Días de la actividad y la hora de cada turno */
+export interface ActivitySchedule {
+  days: string;
+  shifts: { label: string; time: string }[];
+}
+
 export interface Activity {
   slug: string;
   name: string;
@@ -24,6 +30,8 @@ export interface Activity {
   learn: string[];
   /** Dato extra que se muestra destacado */
   note?: string;
+  /** Sin horario no se muestra el bloque de horario */
+  schedule?: ActivitySchedule;
   /** Formulario de inscripción; sin él, el botón lleva a Contacto */
   signupUrl?: string;
   /** Sin foto se muestra un panel con el ícono de la actividad */
@@ -35,6 +43,15 @@ export interface Activity {
 }
 
 const form = (id: string) => `https://docs.google.com/forms/d/e/${id}/viewform`;
+
+// Ajedrez y Danza comparten horario (institución, dic. 2026)
+const sharedSchedule: ActivitySchedule = {
+  days: 'Lunes, martes y miércoles',
+  shifts: [
+    { label: 'Turno mañana', time: '11:10 a. m. a 12:20 p. m.' },
+    { label: 'Turno tarde', time: '12:40 p. m. a 1:50 p. m.' },
+  ],
+};
 
 const data: Omit<Activity, 'minAge'>[] = [
   {
@@ -48,6 +65,7 @@ const data: Omit<Activity, 'minAge'>[] = [
     // 0–0,7 s es un destello blanco y desde 23,2 s un cierre con el escudo sobre fondo blanco
     videoLoop: { start: 1, end: 22.8 },
     groups: [],
+    schedule: sharedSchedule,
     description:
       'El ajedrez es un juego-ciencia que entrena la mente: obliga a pensar antes de actuar, a anticipar las consecuencias de cada decisión y a mantener la concentración durante toda la partida. Nuestros escolanos fortalecen la memoria, el razonamiento lógico y la paciencia, y aprenden a ganar y a perder con respeto por el rival.',
     learn: [
@@ -59,12 +77,13 @@ const data: Omit<Activity, 'minAge'>[] = [
     ],
   },
   {
-    // TODO(contenido): profesora y formulario son de 2022; confirmar que sigan vigentes.
+    // TODO(contenido): el formulario es de 2022; confirmar que siga vigente.
     slug: 'danza',
     name: 'Danza',
     tagline: 'Arte, ritmo y expresión',
     icon: 'dance',
-    groups: [{ fromAge: 5, teachers: ['Ramona Linares'] }],
+    groups: [{ fromAge: 5, teachers: ['Alicia Sánchez'] }],
+    schedule: sharedSchedule,
     description:
       'La danza une movimiento corporal, ritmo, música y expresión. En nuestra institución tiene validez pedagógica: fomenta el sentido artístico mediante la creación de coreografías propias y la apreciación de otras. Su práctica favorece la socialización, el conocimiento cultural y la aceptación de la realidad pluricultural de nuestra sociedad.',
     learn: ['Danza tradicional', 'Danza nacionalista', 'Danza contemporánea', 'Danza moderna'],
